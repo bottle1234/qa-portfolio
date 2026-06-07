@@ -41,4 +41,10 @@ test('user inputs wrong user name', async ( { page } ) => {
       await expect(page.locator('[data-test="error"]')).toBeVisible();
 });
 
-//Test 6
+//Test 6 - SQL injection attempt in login fields
+test('SQL injection attempt', async ( { page } ) => {
+      await page.fill('#user-name', "' OR '1'='1");
+      await page.fill('#password', 'sql_inject');
+      await page.click('#login-button');
+      await expect(page.locator('[data-test="error"]')).toBeVisible();
+});
